@@ -2,35 +2,7 @@ name: Deploy-to-EKS
 
 on:
  push:
-<<<<<<< HEAD
-  branches:
-   - main
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
-        with:
-          # aws-access-key-id: '${{ secrets.AWS_ACCESS_KEY_ID }}'
-          # aws-secret-access-key: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
-          aws-region: us-east-1
-      - name: Authenticate with EKS cluster
-        run: aws eks --region us-east-1 update-kubeconfig --name sre-eks
-      - name: Deploy to EKS
-        run: kubectl apply -f App.py -n tek-sre-devlake
-      # # Runs a single command using the runners shell
-      # - name: Configure AWS Credential
-      #   run: echo Hello, world!
 
-      # # Runs a set of commands using the runners shell
-      # - name: Run a multi-line script
-      #   run: |
-      #     echo Add other actions to build,
-      #     echo test, and deploy your project.
-=======
    branches:
      - main
 
@@ -58,5 +30,5 @@ jobs:
          aws eks --region us-est-1 update-kubeconfig --name sre-tek -n tek-sre-devlake
 
          # Use kubectl to apply your Kubernetes manifests (deployment, service, etc.)
-         kubectl apply -f path/to/your/kubernetes/manifests/
->>>>>>> 4de5341 (included Dodkefile and App.Py file)
+         kubectl apply -f /App.py
+
