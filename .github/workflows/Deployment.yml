@@ -6,6 +6,10 @@ on:
    branches:
      - main
 
+permissions:
+  id-token: write   # This is required for requesting the JWT
+  contents: read  
+
 jobs:
  deploy:
    runs-on: ubuntu-latest
@@ -13,6 +17,13 @@ jobs:
    steps:
      - name: Checkout code
        uses: actions/checkout@v2
+
+     - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
+          role-session-name: test-github-session
+          aws-region: us-east-1
 
      - name: Login to Amazon ECR
        id: login-ecr
