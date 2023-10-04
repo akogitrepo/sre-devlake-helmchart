@@ -41,5 +41,5 @@ jobs:
          aws eks --region us-est-1 update-kubeconfig --name sre-tek -n tek-sre-devlake
 
          # Use kubectl to apply your Kubernetes manifests (deployment, service, etc.)
-         kubectl apply -f /App.py
+         kubectl create deployment hello-node --image=registry.k8s.io/e2e-test-images/agnhost:2.39 -- /agnhost netexec --http-port=8080
 
