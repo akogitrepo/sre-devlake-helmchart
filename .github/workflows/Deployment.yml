@@ -38,7 +38,10 @@ jobs:
      - name: Deploy to EKS
        run: |
          # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
-         aws eks --region us-est-1 update-kubeconfig --name sre-tek -n tek-sre-devlake
+         aws eks update-kubeconfig --name sre-eks --region us-est-1 
+         kubectl config use-context sre-eks
+         kubectl config use-context sre-eks --n tek-sre-devlake
+         
 
          # Use kubectl to apply your Kubernetes manifests (deployment, service, etc.)
          kubectl create deployment hello-node --image=registry.k8s.io/e2e-test-images/agnhost:2.39 -- /agnhost netexec --http-port=8080
