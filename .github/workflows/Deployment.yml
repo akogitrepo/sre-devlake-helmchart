@@ -19,8 +19,8 @@ jobs:
        uses: actions/checkout@v2
 
      - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v3
-        with:
+       uses: aws-actions/configure-aws-credentials@v3
+       with:
           role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
           role-session-name: test-github-session
           aws-region: us-east-1
