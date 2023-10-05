@@ -1,0 +1,46 @@
+name: Node js app deploy to EKS
+on:
+  push:
+    branches: -main 
+  pull_request:
+    branches: -main
+permissions:
+    id-token: write   # This is required for requesting the JWT
+    contents: read  
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: configure aws credentials
+      uses: aws-actions/configure-aws-credentials@v3
+      with:
+         role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
+         role-session-name: test-github-session
+         aws-region: us-east-1
+
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v1
+
+    - name: Build, tag, and push docker image to Amazon ECR
+      run: |
+        aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 933412994300.dkr.ecr.us-east-1.amazonaws.com
+        docker build -t devlake-sre .
+        docker tag devlake-sre:latest 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
+        docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
+
+
+    - name: Deploy to EKS
+      run: |
+          # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
+          aws eks --region us-east-1 update-kubeconfig -n tek-sre-devlake
+          
+    
+    - name: Deploy to EKS
+      run: |
+        kubectl apply -f deployment-eks.yaml
+        kubectl apply -f service.yaml
