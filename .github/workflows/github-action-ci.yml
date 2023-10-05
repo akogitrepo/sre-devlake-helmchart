@@ -48,6 +48,7 @@ jobs:
       run: |
           # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
           aws eks update-kubeconfig --name sre-eks
+          kubectl get ns
           
     
     - name: Deploy to EKS
