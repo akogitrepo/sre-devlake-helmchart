@@ -37,9 +37,8 @@ jobs:
     - name: Deploy to EKS
       run: |
           # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
-          aws eks update-kubeconfig --name sre-eks --region us-east-1 
-          kubectl config use-context sre-eks
-          kubectl config use-context sre-eks --n tek-sre-devlake 
+          aws eks --region us-east-1 update-kubeconfig --name sre-eks -n tek-sre-devlake
+          
     
     - name: Deploy to EKS
       run: |
