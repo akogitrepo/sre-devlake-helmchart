@@ -13,7 +13,7 @@ spec:
     metadata:
       labels:
         app: devlake-sre
-    spec:
+  spec:
       containers:
         - name: devlake-sre
           image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre
