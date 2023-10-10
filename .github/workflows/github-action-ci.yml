@@ -1,19 +1,29 @@
 name: Node js app deploy to EKS
 on:
   push:
-    branches: -main 
+    branches: 
+      - main 
   pull_request:
-    branches: -main
+    branches: 
+      - main
 permissions:
     id-token: write   # This is required for requesting the JWT
     contents: read  
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
-
+      
+    - name: Install kubectl
+      uses: azure/setup-kubectl@v2.0
+      with:
+        version: 'v1.24.0' # default is latest stable
+      id: install
     - name: configure aws credentials
       uses: aws-actions/configure-aws-credentials@v3
       with:
@@ -34,11 +44,12 @@ jobs:
         docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
 
 
+
     - name: authenticate EKS cluster 
       run: |
           # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
           aws eks --region us-east-1 update-kubeconfig -n ns-prod-devlake
-          
+
     
     - name: Deploy to EKS
       run: |
