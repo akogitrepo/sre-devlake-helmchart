@@ -34,10 +34,10 @@ jobs:
         docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
 
 
-    - name: Deploy to EKS
+    - name: authenticate EKS cluster 
       run: |
           # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
-          aws eks --region us-east-1 update-kubeconfig -n tek-sre-devlake
+          aws eks --region us-east-1 update-kubeconfig -n ns-prod-devlake
           
     
     - name: Deploy to EKS
