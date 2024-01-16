@@ -40,12 +40,22 @@ jobs:
       id: login-ecr
       uses: aws-actions/amazon-ecr-login@v1
 
+  
     - name: Build, tag, and push docker image to Amazon ECR
+      env:
+        REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        REPOSITORY: devlake-sre
+        IMAGE_TAG: 1.1
       run: |
-        aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 933412994300.dkr.ecr.us-east-1.amazonaws.com
-        docker build -t devlake-sre .
-        docker tag devlake-sre:latest 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
-        docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
+        docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+        docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+
+    #- name: Build, tag, and push docker image to Amazon ECR
+    #  run: |
+    #   aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 933412994300.dkr.ecr.us-east-1.amazonaws.com
+    #   docker build -t devlake-sre .
+    #   docker tag devlake-sre:latest 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
+    #   docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
 
 
     - name: Update kube config
