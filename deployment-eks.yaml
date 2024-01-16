@@ -1,23 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: devlake-sre
+  name: nodejs
   labels:
-    app: devlake-sre
+    app: nodejs
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: devlake-sre
+      app: nodejs
   template:
     metadata:
       labels:
-        app: devlake-sre
-  spec:
+        app: nodejs
+    spec:
       containers:
         - name: devlake-sre
-          image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
+          image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:1.1
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
-            
