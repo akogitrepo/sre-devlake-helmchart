@@ -51,7 +51,7 @@ jobs:
     - name: Update kube config
       run: |
           # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
-          aws eks update-kubeconfig --name sre-eks
+          aws eks --region us-east-1 update-kubeconfig --name tek-sre-eks
           kubectl get ns
           
     
