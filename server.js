@@ -19,7 +19,7 @@ const ENV = 'DEV';
 const app = express();
 app.get('/', (req, res) => {
   res.statusCode = 200;
-  const msg = 'Hello from from Devlake SRE testing, this was awesome';
+  const msg = 'Hello from Devlake SRE testing, Awesome';
   res.send(getPage(msg));
 });
 
