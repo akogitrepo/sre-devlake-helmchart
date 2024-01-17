@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: devlake-sre
-          image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:1.1
+          image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:DOCKER_IMAGE
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
