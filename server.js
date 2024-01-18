@@ -83,10 +83,10 @@ function getPage(message) {
     + "<div class=\"bgimg\">\n"
     + "  <div class=\"topleft\">\n"
     + "    <p>ENVIRONMENT: " + ENV + "</p>\n"
-    + "  </div>\n"
-          <div class=\"topleft\">\n"
+     + "    <hr>\n"
     + "    <p>" + message + "</p>\n"
-    + "  </div>\n"
+    + "  </div>\n"  
+   
     + "  <div class=\"middle\">\n"
     + "    <h1>Host/container name</h1>\n"
     + "    <hr>\n"
