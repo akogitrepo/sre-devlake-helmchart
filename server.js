@@ -19,7 +19,9 @@ const ENV = 'DEV';
 const app = express();
 app.get('/', (req, res) => {
   res.statusCode = 200;
+
   const msg = 'Hello from Devlake SRE testing, welcome to DORA metrcs, Awesome';
+
   res.send(getPage(msg));
 });
 
@@ -86,13 +88,11 @@ function getPage(message) {
     + "    <hr>\n"
     + "    <p>" + message + "</p>\n"
     + "  </div>\n"
- 
     + "  <div class=\"middle\">\n"
     + "    <h1>Host/container name</h1>\n"
     + "    <hr>\n"
     + "    <p>" + OS.hostname() + "</p>\n"
     + "  </div>\n"
-
     + "</div>\n"
     + "\n"
     + "</body>\n"
