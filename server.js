@@ -20,7 +20,7 @@ const app = express();
 app.get('/', (req, res) => {
   res.statusCode = 200;
 
-  const msg = 'Hello from Devlake SRE testing, welcome to DORA metrcs, Awesome';
+  const msg = 'Welcome, Devlake SRE testing deployment is successful, welcome to DORA metrcs'  ;
 
   res.send(getPage(msg));
 });
