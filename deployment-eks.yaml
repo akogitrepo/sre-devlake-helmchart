@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nodejs
+  namespace: ns-dora-prod-abhay
   labels:
     app: nodejs
 spec:

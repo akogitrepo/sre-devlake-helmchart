@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: nodejs
+  namespace: ns-dora-prod-abhay
 spec:
   selector:
     app: nodejs
