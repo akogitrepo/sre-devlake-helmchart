@@ -1,106 +1,462 @@
-// before rum
-//npm install express
-
-// to run 
-// npm start
-
 'use strict';
 
 const express = require('express');
+const OS = require('os');
 
-// Constants
 const PORT = 8080;
 const HOST = '0.0.0.0';
-const OS = require('os');
 const ENV = 'DEV';
 
-
-// App
 const app = express();
+
 app.get('/', (req, res) => {
   res.statusCode = 200;
-
-  const msg = 'Welcome, Devlake SRE testing deployment is successful, welcome to DORA metrcs'  ;
-
-  res.send(getPage(msg));
+  res.send(getPage());
 });
 
-app.get('/test', (req, res) => {
-  res.statusCode = 200;
-  const msg = 'Hello from /test Node!';
-  res.send(getPage(msg));
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'healthy', host: OS.hostname(), env: ENV });
 });
 
 app.listen(PORT, HOST);
 console.log(`Running on http://${HOST}:${PORT}`);
-
-function getPage(message) {
-
-  let body = "<!DOCTYPE html>\n"
-    + "<html>\n"
-    + "<style>\n"
-    + "body, html {\n"
-    + "  height: 100%;\n"
-    + "  margin: 0;\n"
-    + "}\n"
-    + "\n"
-    + ".bgimg {\n"
-    + "  background-image: url('https://www.w3schools.com/w3images/forestbridge.jpg');\n"
-    + "  height: 100%;\n"
-    + "  background-position: center;\n"
-    + "  background-size: cover;\n"
-    + "  position: relative;\n"
-    + "  color: white;\n"
-    + "  font-family: \"Courier New\", Courier, monospace;\n"
-    + "  font-size: 25px;\n"
-    + "}\n"
-    + "\n"
-    + ".topleft {\n"
-    + "  position: absolute;\n"
-    + "  top: 0;\n"
-    + "  left: 16px;\n"
-    + "}\n"
-    + "\n"
-    + ".bottomleft {\n"
-    + "  position: absolute;\n"
-    + "  bottom: 0;\n"
-    + "  left: 16px;\n"
-    + "}\n"
-    + "\n"
-    + ".middle {\n"
-    + "  position: absolute;\n"
-    + "  top: 50%;\n"
-    + "  left: 50%;\n"
-    + "  transform: translate(-50%, -50%);\n"
-    + "  text-align: center;\n"
-    + "}\n"
-    + "\n"
-    + "hr {\n"
-    + "  margin: auto;\n"
-    + "  width: 40%;\n"
-    + "}\n"
-    + "</style>\n"
-    + "<body>\n"
-    + "\n"
-    + "<div class=\"bgimg\">\n"
-    + "  <div class=\"topleft\">\n"
-    + "    <p>ENVIRONMENT: " + ENV + "</p>\n"
-    + "    <hr>\n"
-    + "    <p>" + message + "</p>\n"
-    + "  </div>\n"
-    + "  <div class=\"middle\">\n"
-    + "    <h1>Host/container name</h1>\n"
-    + "    <hr>\n"
-    + "    <p>" + OS.hostname() + "</p>\n"
-    + "  </div>\n"
-    + "  <div class=\"bottomleft\">\n"
-    + "    <p>Deployed by Abhay : " + new Date().toLocaleDateString() + "</p>\n"
-    + "  </div>\n"
-    + "</div>\n"
-    + "\n"
-    + "</body>\n"
-    + "</html>\n";
-  return body;
-}
-
 console.log(`Deployed by Abhay : ${new Date().toLocaleDateString()}`);
+
+function getPage() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TEKsystems CloudOps — DevLake SRE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d0d0d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top Nav Bar ── */
+    .navbar {
+      background: #1a1a1a;
+      border-bottom: 3px solid #cc0000;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(204,0,0,0.3);
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .navbar img.logo {
+      height: 38px;
+      filter: brightness(0) invert(1);
+    }
+    .navbar-divider {
+      width: 2px;
+      height: 32px;
+      background: #cc0000;
+      border-radius: 2px;
+    }
+    .navbar-title {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .env-badge {
+      background: #cc0000;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 10px; height: 10px;
+      background: #00e676;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #00e676;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px #00e676; }
+      50%       { opacity: 0.6; box-shadow: 0 0 16px #00e676; }
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      background: linear-gradient(135deg, #1a0000 0%, #2d0000 30%, #1a1a1a 70%, #0d0d0d 100%);
+      padding: 70px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #333;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(204,0,0,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(204,0,0,0.15);
+      border: 1px solid rgba(204,0,0,0.4);
+      color: #ff4444;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(22px, 3.5vw, 42px);
+      font-weight: 700;
+      line-height: 1.3;
+      max-width: 820px;
+      margin: 0 auto 16px;
+    }
+    .hero h1 span {
+      color: #cc0000;
+    }
+    .hero-sub {
+      color: #aaaaaa;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #cc0000;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 20px rgba(204,0,0,0.4);
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: #aa0000; }
+
+    /* ── Stats Strip ── */
+    .stats-strip {
+      background: #141414;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .stat {
+      flex: 1;
+      min-width: 160px;
+      max-width: 220px;
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid #222;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #cc0000;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: #888;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── Cards Grid ── */
+    .cards-section {
+      padding: 50px 40px;
+      background: #0d0d0d;
+      flex: 1;
+    }
+    .cards-section h2 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cards-section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #333, transparent);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: #cc0000;
+      transform: translateY(-3px);
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #888;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .card .metric {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(204,0,0,0.1);
+      border: 1px solid rgba(204,0,0,0.3);
+      color: #ff6666;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    /* ── System Info ── */
+    .sysinfo {
+      background: #111;
+      border-top: 1px solid #222;
+      padding: 28px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sysinfo-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sysinfo-label {
+      color: #555;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .sysinfo-value {
+      color: #cccccc;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+    .sysinfo-value.green { color: #00e676; }
+
+    /* ── Footer ── */
+    .footer {
+      background: #1a1a1a;
+      border-top: 3px solid #cc0000;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer img.logo-sm {
+      height: 22px;
+      filter: brightness(0) invert(1);
+      opacity: 0.7;
+    }
+    .footer-text {
+      color: #666;
+      font-size: 12px;
+    }
+    .footer-text span { color: #cc0000; font-weight: 600; }
+    .footer-right {
+      color: #555;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img class="logo"
+        src="https://www.teksystems.com/cdn-cgi/image/quality=95,format=webp/https://www.teksystems.com/-/media/teksystems/images/logos/teksystems-logo.svg?iar=0&rev=a04ca0732d574f6e9ac09e5bf61d4264&hash=6CD6804717F69F4BAEF33E9ADA2FD454"
+        alt="TEKsystems Logo"/>
+      <div class="navbar-divider"></div>
+      <span class="navbar-title">Global Services &mdash; CloudOps Platform</span>
+    </div>
+    <div class="navbar-right">
+      <span class="status-dot"></span>
+      <span style="color:#00e676;font-size:12px;font-weight:600;">LIVE</span>
+      <span class="env-badge">${ENV}</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">&#9679; TEKsystems CloudOps &mdash; SRE Platform</div>
+    <h1>Welcome to <span>TEKsystems</span> Global Services<br/>CloudOps Team</h1>
+    <p class="hero-sub">
+      DevLake SRE testing deployment is successful.<br/>
+      Welcome to <strong style="color:#ff4444;">DORA Metrics</strong> &mdash; measuring engineering excellence across your delivery pipeline.
+    </p>
+    <a class="hero-cta" href="/health">
+      &#10003; &nbsp;Check System Health
+    </a>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-value">4</div>
+      <div class="stat-label">DORA Metrics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">&#10003;</div>
+      <div class="stat-label">Deployment Active</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">NLB</div>
+      <div class="stat-label">Load Balancer</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">EKS</div>
+      <div class="stat-label">Kubernetes Cluster</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">TLS</div>
+      <div class="stat-label">1.3 Secured</div>
+    </div>
+  </div>
+
+  <!-- DORA CARDS -->
+  <section class="cards-section">
+    <h2>DORA Metrics Overview</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">&#128640;</div>
+        <h3>Deployment Frequency</h3>
+        <p>How often code is deployed to production. Elite teams deploy multiple times per day via automated CI/CD pipelines.</p>
+        <span class="metric">CI/CD via GitHub Actions</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#9201;</div>
+        <h3>Lead Time for Changes</h3>
+        <p>Time from code commit to running in production. Shorter lead times indicate a mature, automated delivery pipeline.</p>
+        <span class="metric">ECR &rarr; EKS Rolling Deploy</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#128268;</div>
+        <h3>Change Failure Rate</h3>
+        <p>Percentage of deployments causing a production failure. Tracked via DevLake integrations with Jira and GitHub.</p>
+        <span class="metric">Monitored via DevLake</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#128295;</div>
+        <h3>Failed Deployment Recovery</h3>
+        <p>How quickly a team recovers from a production incident. Measured from incident open to resolution.</p>
+        <span class="metric">GuardDuty + Prometheus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM INFO -->
+  <div class="sysinfo">
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Container Host</span>
+      <span class="sysinfo-value">${OS.hostname()}</span>
+    </div>
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Environment</span>
+      <span class="sysinfo-value">${ENV}</span>
+    </div>
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Namespace</span>
+      <span class="sysinfo-value">ns-dora-prod-abhay</span>
+    </div>
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Cluster</span>
+      <span class="sysinfo-value">tek-sre-eks</span>
+    </div>
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Region</span>
+      <span class="sysinfo-value">us-east-1</span>
+    </div>
+    <div class="sysinfo-item">
+      <span class="sysinfo-label">Status</span>
+      <span class="sysinfo-value green">&#10003; Healthy</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <img class="logo-sm"
+        src="https://www.teksystems.com/cdn-cgi/image/quality=95,format=webp/https://www.teksystems.com/-/media/teksystems/images/logos/teksystems/teksystems-logo.svg?iar=0&rev=a04ca0732d574f6e9ac09e5bf61d4264&hash=6CD6804717F69F4BAEF33E9ADA2FD454"
+        alt="TEKsystems"/>
+      <span class="footer-text">
+        &copy; ${new Date().getFullYear()} TEKsystems &mdash; Global Services CloudOps.
+        Deployed by <span>Abhay Ojha</span> &middot; ${new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}
+      </span>
+    </div>
+    <div class="footer-right">abojha-dora-dev &nbsp;|&nbsp; ns-dora-prod-abhay &nbsp;|&nbsp; tek-sre-eks</div>
+  </footer>
+
+</body>
+</html>`;
+}
