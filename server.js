@@ -93,9 +93,14 @@ function getPage(message) {
     + "    <hr>\n"
     + "    <p>" + OS.hostname() + "</p>\n"
     + "  </div>\n"
+    + "  <div class=\"bottomleft\">\n"
+    + "    <p>Deployed by Abhay : " + new Date().toLocaleDateString() + "</p>\n"
+    + "  </div>\n"
     + "</div>\n"
     + "\n"
     + "</body>\n"
     + "</html>\n";
   return body;
 }
+
+console.log(`Deployed by Abhay : ${new Date().toLocaleDateString()}`);
