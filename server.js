@@ -34,7 +34,8 @@ function getPage() {
 
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: #0d0d0d;
+      background: linear-gradient(135deg, #1b3a6b 0%, #1e5080 25%, #2e7d6e 55%, #6b9a2a 80%, #8fbc2b 100%);
+      background-attachment: fixed;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -42,8 +43,9 @@ function getPage() {
 
     /* ── Top Nav Bar ── */
     .navbar {
-      background: #1a1a1a;
-      border-bottom: 3px solid #cc0000;
+      background: rgba(15, 30, 60, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #8fbc2b;
       padding: 14px 32px;
       display: flex;
       align-items: center;
@@ -51,7 +53,7 @@ function getPage() {
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 16px rgba(204,0,0,0.3);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
     }
     .navbar-left {
       display: flex;
@@ -80,7 +82,7 @@ function getPage() {
       gap: 12px;
     }
     .env-badge {
-      background: #cc0000;
+      background: #8fbc2b;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -104,26 +106,27 @@ function getPage() {
 
     /* ── Hero Section ── */
     .hero {
-      background: linear-gradient(135deg, #1a0000 0%, #2d0000 30%, #1a1a1a 70%, #0d0d0d 100%);
+      background: rgba(0, 0, 0, 0.30);
+      backdrop-filter: blur(4px);
       padding: 70px 40px 60px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      border-bottom: 1px solid #333;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
     }
     .hero::before {
       content: '';
       position: absolute;
       top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: radial-gradient(ellipse at center, rgba(204,0,0,0.12) 0%, transparent 60%);
+      background: radial-gradient(ellipse at center, rgba(143,188,43,0.10) 0%, transparent 60%);
       pointer-events: none;
     }
     .hero-tag {
       display: inline-block;
-      background: rgba(204,0,0,0.15);
-      border: 1px solid rgba(204,0,0,0.4);
-      color: #ff4444;
+      background: rgba(143,188,43,0.20);
+      border: 1px solid rgba(143,188,43,0.5);
+      color: #c8e86a;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -141,10 +144,10 @@ function getPage() {
       margin: 0 auto 16px;
     }
     .hero h1 span {
-      color: #cc0000;
+      color: #c8e86a;
     }
     .hero-sub {
-      color: #aaaaaa;
+      color: rgba(255,255,255,0.75);
       font-size: 16px;
       max-width: 600px;
       margin: 0 auto 32px;
@@ -154,7 +157,7 @@ function getPage() {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: #cc0000;
+      background: #8fbc2b;
       color: #fff;
       font-size: 14px;
       font-weight: 600;
@@ -162,16 +165,17 @@ function getPage() {
       border-radius: 6px;
       text-decoration: none;
       letter-spacing: 0.5px;
-      box-shadow: 0 4px 20px rgba(204,0,0,0.4);
+      box-shadow: 0 4px 20px rgba(143,188,43,0.4);
       transition: background 0.2s;
     }
-    .hero-cta:hover { background: #aa0000; }
+    .hero-cta:hover { background: #7aa825; }
 
     /* ── Stats Strip ── */
     .stats-strip {
-      background: #141414;
-      border-top: 1px solid #222;
-      border-bottom: 1px solid #222;
+      background: rgba(15, 30, 55, 0.75);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -183,13 +187,13 @@ function getPage() {
       max-width: 220px;
       padding: 28px 24px;
       text-align: center;
-      border-right: 1px solid #222;
+      border-right: 1px solid rgba(255,255,255,0.07);
     }
     .stat:last-child { border-right: none; }
     .stat-value {
       font-size: 32px;
       font-weight: 800;
-      color: #cc0000;
+      color: #8fbc2b;
       line-height: 1;
       margin-bottom: 8px;
     }
@@ -204,7 +208,8 @@ function getPage() {
     /* ── Cards Grid ── */
     .cards-section {
       padding: 50px 40px;
-      background: #0d0d0d;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
       flex: 1;
     }
     .cards-section h2 {
@@ -228,14 +233,14 @@ function getPage() {
       gap: 20px;
     }
     .card {
-      background: #1a1a1a;
-      border: 1px solid #2a2a2a;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 10px;
       padding: 28px 24px;
       transition: border-color 0.2s, transform 0.2s;
     }
     .card:hover {
-      border-color: #cc0000;
+      border-color: #8fbc2b;
       transform: translateY(-3px);
     }
     .card-icon {
@@ -256,9 +261,9 @@ function getPage() {
     .card .metric {
       display: inline-block;
       margin-top: 14px;
-      background: rgba(204,0,0,0.1);
-      border: 1px solid rgba(204,0,0,0.3);
-      color: #ff6666;
+      background: rgba(143,188,43,0.12);
+      border: 1px solid rgba(143,188,43,0.35);
+      color: #c8e86a;
       font-size: 12px;
       font-weight: 600;
       padding: 4px 12px;
@@ -267,8 +272,9 @@ function getPage() {
 
     /* ── System Info ── */
     .sysinfo {
-      background: #111;
-      border-top: 1px solid #222;
+      background: rgba(10, 25, 50, 0.70);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.08);
       padding: 28px 40px;
       display: flex;
       flex-wrap: wrap;
@@ -298,8 +304,9 @@ function getPage() {
 
     /* ── Footer ── */
     .footer {
-      background: #1a1a1a;
-      border-top: 3px solid #cc0000;
+      background: rgba(15, 30, 60, 0.90);
+      backdrop-filter: blur(10px);
+      border-top: 3px solid #8fbc2b;
       padding: 18px 40px;
       display: flex;
       align-items: center;
@@ -321,7 +328,7 @@ function getPage() {
       color: #666;
       font-size: 12px;
     }
-    .footer-text span { color: #cc0000; font-weight: 600; }
+    .footer-text span { color: #8fbc2b; font-weight: 600; }
     .footer-right {
       color: #555;
       font-size: 12px;
@@ -353,7 +360,7 @@ function getPage() {
     <h1>Welcome to <span>TEKsystems</span> Global Services<br/>CloudOps Team</h1>
     <p class="hero-sub">
       DevLake SRE testing deployment is successful.<br/>
-      Welcome to <strong style="color:#ff4444;">DORA Metrics</strong> &mdash; measuring engineering excellence across your delivery pipeline.
+      Welcome to <strong style="color:#c8e86a;">DORA Metrics</strong> &mdash; measuring engineering excellence across your delivery pipeline.
     </p>
     <a class="hero-cta" href="/health">
       &#10003; &nbsp;Check System Health
