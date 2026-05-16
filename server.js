@@ -367,30 +367,6 @@ function getPage() {
     </a>
   </section>
 
-  <!-- STATS STRIP -->
-  <div class="stats-strip">
-    <div class="stat">
-      <div class="stat-value">4</div>
-      <div class="stat-label">DORA Metrics</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">&#10003;</div>
-      <div class="stat-label">Deployment Active</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">NLB</div>
-      <div class="stat-label">Load Balancer</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">EKS</div>
-      <div class="stat-label">Kubernetes Cluster</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">TLS</div>
-      <div class="stat-label">1.3 Secured</div>
-    </div>
-  </div>
-
   <!-- DORA CARDS -->
   <section class="cards-section">
     <h2>DORA Metrics Overview</h2>
@@ -434,11 +410,11 @@ function getPage() {
     </div>
     <div class="sysinfo-item">
       <span class="sysinfo-label">Namespace</span>
-      <span class="sysinfo-value">ns-dora-prod-abhay</span>
+      <span class="sysinfo-value">ns-tgs-cloudops-sre-prod</span>
     </div>
     <div class="sysinfo-item">
       <span class="sysinfo-label">Cluster</span>
-      <span class="sysinfo-value">tek-sre-eks</span>
+      <span class="sysinfo-value">tgs-cloudops-sre</span>
     </div>
     <div class="sysinfo-item">
       <span class="sysinfo-label">Region</span>
@@ -461,7 +437,7 @@ function getPage() {
         Deployed by <span>Abhay Ojha</span> &middot; ${new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}
       </span>
     </div>
-    <div class="footer-right">abojha-dora-dev &nbsp;|&nbsp; ns-dora-prod-abhay &nbsp;|&nbsp; tek-sre-eks</div>
+    <div class="footer-right">tgs-cloudops-sre &nbsp;|&nbsp; ns-tgs-cloudops-sre-prod &nbsp;|&nbsp; tek-sre-eks</div>
   </footer>
 
 </body>
