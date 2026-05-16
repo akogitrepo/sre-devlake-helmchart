@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-sre
+  namespace: ns-tgs-cloudops-sre-prod
+  labels:
+    app: cloudops-sre
+    env: prod
+    cluster: tgs-cloudops-sre
+    owner: abojha
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudops-sre
+  template:
+    metadata:
+      labels:
+        app: cloudops-sre
+        env: prod
+        cluster: tgs-cloudops-sre
+    spec:
+      containers:
+        - name: cloudops-sre
+          image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:DOCKER_IMAGE
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ENV
+              value: "PROD"

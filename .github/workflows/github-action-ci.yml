@@ -68,10 +68,22 @@ jobs:
           kubectl get ns
           
     
-    - name: Deploy to EKS
+    - name: Deploy DEV (ns-dora-prod-abhay)
       env:
         IMAGE_TAG: ${{ steps.commit.outputs.short }}
       run: |
-        sed -i "s|DOCKER_IMAGE|$IMAGE_TAG|g" deployment-eks.yaml && \
+        sed -i "s|DOCKER_IMAGE|$IMAGE_TAG|g" deployment-eks.yaml
         kubectl apply -f deployment-eks.yaml
         kubectl apply -f service.yaml
+
+    - name: Create PROD namespace if not exists
+      run: |
+        kubectl get namespace ns-tgs-cloudops-sre-prod 2>/dev/null || kubectl create namespace ns-tgs-cloudops-sre-prod
+
+    - name: Deploy PROD (ns-tgs-cloudops-sre-prod)
+      env:
+        IMAGE_TAG: ${{ steps.commit.outputs.short }}
+      run: |
+        sed -i "s|DOCKER_IMAGE|$IMAGE_TAG|g" deployment-prod.yaml
+        kubectl apply -f deployment-prod.yaml
+        kubectl apply -f service-prod.yaml

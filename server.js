@@ -5,7 +5,7 @@ const OS = require('os');
 
 const PORT = 8080;
 const HOST = '0.0.0.0';
-const ENV = 'DEV';
+const ENV = process.env.ENV || 'DEV';
 
 const app = express();
 
