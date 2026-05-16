@@ -1,40 +1,46 @@
 name: Node js app deploy to EKS
 on:
   push:
-    branches: 
-      - main 
-  pull_request:
-    branches: 
+    branches:
       - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
 permissions:
-    id-token: write   # This is required for requesting the JWT
-    contents: read  
+  id-token: write
+  contents: read
+
 jobs:
-  deploy:
+  deploy-dev:
+    name: Deploy to DEV (ns-dora-prod-abhay)
+    if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     environment:
-      name: prod
-      
+      name: dev
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
-      
+
     - name: Install kubectl
       uses: azure/setup-kubectl@v2.0
       with:
-        version: 'v1.24.0' # default is latest stable
+        version: 'v1.24.0'
       id: install
-    - name: configure aws credentials
+
+    - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v3
       with:
-         role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
-         role-session-name: test-github-session
-         aws-region: us-east-1
-         
+        role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
+        role-session-name: test-github-session
+        aws-region: us-east-1
+
     - name: Authenticate with EKS cluster
       run: |
-         aws eks --region us-east-1 update-kubeconfig --name tek-sre-eks
-         kubectl get ns
+        aws eks --region us-east-1 update-kubeconfig --name tek-sre-eks
+        kubectl get ns
 
     - name: Login to Amazon ECR
       id: login-ecr
@@ -43,7 +49,7 @@ jobs:
     - name: Set short git commit SHA
       id: commit
       uses: prompt/actions-commit-hash@v2
-  
+
     - name: Build, tag, and push docker image to Amazon ECR
       env:
         REGISTRY: ${{ steps.login-ecr.outputs.registry }}
@@ -53,37 +59,76 @@ jobs:
         docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
         docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
 
-    #- name: Build, tag, and push docker image to Amazon ECR
-    #  run: |
-    #   aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 933412994300.dkr.ecr.us-east-1.amazonaws.com
-    #   docker build -t devlake-sre .
-    #   docker tag devlake-sre:latest 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
-    #   docker push 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:latest
-
-
-    - name: Update kube config
+    - name: Create DEV namespace if not exists
       run: |
-          # Authenticate with the EKS cluster (using aws-cli or kubeconfig)
-          aws eks --region us-east-1 update-kubeconfig --name tek-sre-eks
-          kubectl get ns
-          
-    
-    - name: Deploy DEV (ns-dora-prod-abhay)
+        kubectl get namespace ns-dora-prod-abhay 2>/dev/null || kubectl create namespace ns-dora-prod-abhay
+
+    - name: Deploy to DEV
       env:
         IMAGE_TAG: ${{ steps.commit.outputs.short }}
       run: |
         sed -i "s|DOCKER_IMAGE|$IMAGE_TAG|g" deployment-eks.yaml
         kubectl apply -f deployment-eks.yaml
         kubectl apply -f service.yaml
+        echo "DEV deployment complete — image tag: $IMAGE_TAG"
+        kubectl rollout status deployment/abojha-dora-dev -n ns-dora-prod-abhay --timeout=120s
+
+  deploy-prod:
+    name: Deploy to PROD (ns-tgs-cloudops-sre-prod)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: prod
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Install kubectl
+      uses: azure/setup-kubectl@v2.0
+      with:
+        version: 'v1.24.0'
+      id: install
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v3
+      with:
+        role-to-assume: arn:aws:iam::933412994300:role/test-github-oidc-role
+        role-session-name: test-github-session
+        aws-region: us-east-1
+
+    - name: Authenticate with EKS cluster
+      run: |
+        aws eks --region us-east-1 update-kubeconfig --name tek-sre-eks
+        kubectl get ns
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v1
+
+    - name: Set short git commit SHA
+      id: commit
+      uses: prompt/actions-commit-hash@v2
+
+    - name: Build, tag, and push docker image to Amazon ECR
+      env:
+        REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        REPOSITORY: devlake-sre
+        IMAGE_TAG: ${{ steps.commit.outputs.short }}
+      run: |
+        docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+        docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
 
     - name: Create PROD namespace if not exists
       run: |
         kubectl get namespace ns-tgs-cloudops-sre-prod 2>/dev/null || kubectl create namespace ns-tgs-cloudops-sre-prod
 
-    - name: Deploy PROD (ns-tgs-cloudops-sre-prod)
+    - name: Deploy to PROD
       env:
         IMAGE_TAG: ${{ steps.commit.outputs.short }}
       run: |
         sed -i "s|DOCKER_IMAGE|$IMAGE_TAG|g" deployment-prod.yaml
         kubectl apply -f deployment-prod.yaml
         kubectl apply -f service-prod.yaml
+        echo "PROD deployment complete — image tag: $IMAGE_TAG"
+        kubectl rollout status deployment/cloudops-sre -n ns-tgs-cloudops-sre-prod --timeout=120s
