@@ -20,6 +20,11 @@ spec:
         env: prod
         cluster: tgs-cloudops-sre
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
       containers:
         - name: cloudops-sre
           image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:DOCKER_IMAGE
@@ -29,3 +34,16 @@ spec:
           env:
             - name: ENV
               value: "PROD"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

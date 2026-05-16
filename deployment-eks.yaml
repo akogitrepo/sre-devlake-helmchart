@@ -5,6 +5,8 @@ metadata:
   namespace: ns-dora-prod-abhay
   labels:
     app: nodejs
+    env: dev
+    owner: abojha
 spec:
   replicas: 1
   selector:
@@ -14,10 +16,32 @@ spec:
     metadata:
       labels:
         app: nodejs
+        env: dev
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
       containers:
         - name: devlake-sre
           image: 933412994300.dkr.ecr.us-east-1.amazonaws.com/devlake-sre:DOCKER_IMAGE
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
+          env:
+            - name: ENV
+              value: "DEV"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
