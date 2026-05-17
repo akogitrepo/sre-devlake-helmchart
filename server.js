@@ -197,12 +197,13 @@ function getPage() {
     .sysinfo-value.green { color:#16a34a; }
 
     /* Footer */
-    .footer { background:#0f1e3c; border-top:3px solid #8fbc2b; padding:14px 36px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-    .footer-left { display:flex; align-items:center; gap:10px; }
-    .footer img.logo-sm { height:18px; filter:brightness(0) invert(1); opacity:0.55; }
-    .footer-text { color:#4b5563; font-size:11px; }
-    .footer-text span { color:#8fbc2b; font-weight:600; }
-    .footer-right { color:#374151; font-size:11px; font-family:'Courier New',monospace; }
+    .footer { background:#0f1e3c; border-top:3px solid #8fbc2b; padding:16px 36px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .footer-left { display:flex; align-items:center; gap:12px; }
+    .footer img.logo-sm { height:20px; filter:brightness(0) invert(1); opacity:0.85; }
+    .footer-text { color:#cbd5e1; font-size:12px; }
+    .footer-text span { color:#8fbc2b; font-weight:700; }
+    .footer-right { color:#94a3b8; font-size:12px; font-family:'Courier New',monospace; }
+    .footer-time { color:#c8e86a; font-weight:700; font-family:'Courier New',monospace; font-size:12px; }
   </style>
 </head>
 <body>
@@ -492,15 +493,34 @@ function getPage() {
       <footer class="footer">
         <div class="footer-left">
           <img class="logo-sm" src="https://www.teksystems.com/cdn-cgi/image/quality=95,format=webp/https://www.teksystems.com/-/media/teksystems/images/logos/teksystems/teksystems-logo.svg?iar=0&rev=a04ca0732d574f6e9ac09e5bf61d4264&hash=6CD6804717F69F4BAEF33E9ADA2FD454" alt="TEKsystems"/>
-          <span class="footer-text">&copy; ${new Date().getFullYear()} TEKsystems &mdash; Global Services CloudOps. Deployed by <span>Abhay Ojha</span> &middot; ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</span>
+          <span class="footer-text">
+            &copy; ${new Date().getFullYear()} <span>TEKsystems</span> &mdash; Global Services CloudOps &nbsp;&middot;&nbsp;
+            Deployed by <span>Abhay Ojha</span> &nbsp;&middot;&nbsp;
+            ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+          </span>
         </div>
-        <div class="footer-right">abojha-dora-dev &nbsp;|&nbsp; ns-dora-prod-abhay &nbsp;|&nbsp; tek-sre-eks</div>
+        <div class="footer-right">
+          abojha-dora-dev &nbsp;|&nbsp; ns-dora-prod-abhay &nbsp;|&nbsp; tek-sre-eks
+          &nbsp;&nbsp;&#9679;&nbsp;&nbsp;
+          <span class="footer-time" id="live-time"></span>
+        </div>
       </footer>
 
     </div><!-- /main -->
   </div><!-- /layout -->
 
   <script>
+    // Live clock in footer
+    function updateTime() {
+      const el = document.getElementById('live-time');
+      if (el) {
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true }) + ' ' + Intl.DateTimeFormat().resolvedOptions().timeZone;
+      }
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
     function showPanel(id, el) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + id).classList.add('active');
