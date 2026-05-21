@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# TERRAFORM VARIABLE VALUES — EDIT THESE TO MATCH YOUR ENVIRONMENT
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Copy this file to terraform.tfvars and edit the values
+# Or rename this file to terraform.tfvars
+#
+
+# AWS Configuration
+aws_account_id = "933412994300"
+aws_region     = "us-east-1"
+aws_profile    = "ako-tek-dev"
+
+# EKS Cluster
+cluster_name = "my-new-eks"
+
+# DEV Environment
+dev_namespace  = "ns-my-dev"
+dev_deployment = "my-app-dev"
+dev_service    = "my-app-dev-svc"
+dev_nlb_name   = "my-app-dev"
+
+# PROD Environment
+prod_namespace  = "ns-my-prod"
+prod_deployment = "my-app-prod"
+prod_service    = "my-app-prod-svc"
+prod_nlb_name   = "my-app-prod"
+
+# ECR Repository
+ecr_repo_name = "my-app"
+
+# ACM Certificates (leave empty if not created)
+dev_cert_arn  = ""
+prod_cert_arn = ""
